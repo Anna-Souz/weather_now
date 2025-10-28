@@ -12,6 +12,9 @@ from services.weather_service import WeatherService
 from services.insights import InsightsEngine
 from utils.formatter import WeatherFormatter
 
+import uvicorn
+import os
+
 app = FastAPI(
     title="Smart Weather Now",
     description="Weather API for outdoor enthusiasts",
@@ -129,6 +132,8 @@ async def get_weather(request: WeatherRequest):
 
 
 if __name__ == "__main__":
-    import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+
+
+    port = int(os.environ.get("PORT", 8000))  # Render gives the PORT dynamically
+    uvicorn.run(app, host="0.0.0.0", port=port)
 
